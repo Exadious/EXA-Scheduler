@@ -1,30 +1,27 @@
-# BotScheduler
+<div align="center">
+  <img src="docs/brand/exadious.png" width="136" alt="Exadious">
+  <h1>BotScheduler</h1>
+  <hr width="85%">
+  <p>Run ArchiSteamFarm bots on a timetable that fits your server.</p>
+  <p>
+    <img alt="Release 2.0.0.0" src="https://img.shields.io/badge/Release-2.0.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
+    <img alt="ASF 7.0.0.12" src="https://img.shields.io/badge/ASF-7.0.0.12-242122?style=for-the-badge&amp;labelColor=B81721">
+    <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
+  </p>
+  <p><a href="https://github.com/Exadious/ASF-Scheduler/releases/download/v2.0.0.0/ASF-BotScheduler.zip">Download</a> · <a href="https://github.com/Exadious/ASF-Scheduler/releases/tag/v2.0.0.0">Release notes</a> · <a href="#commands">Commands</a> · <a href="CHANGELOG.md">Changelog</a></p>
+</div>
 
-<p align="center">
+## About the project
 
-![ASF Plugin](https://img.shields.io/badge/ArchiSteamFarm-Plugin-blue)
-![Platform](https://img.shields.io/badge/Platform-.NET-green)
-![License](https://img.shields.io/github/license/exadious/ASF-Scheduler)
-![Release](https://img.shields.io/github/v/release/exadious/ASF-Scheduler)
+ASF operators can give a group of bots a regular window of activity. For example, a weekday schedule can start every bot at 08:00 and stop them at 22:00 in the server’s local time.
 
-</p>
+## Features
 
-BotScheduler is an **ArchiSteamFarm (ASF)** plugin that automatically starts and stops your bots according to configurable cron schedules.
+<p align="left">
+  <img width="367" src="docs/features/en/clock.svg" alt="Cron schedules — Set separate start and stop times.">&nbsp;&nbsp; <img width="367" src="docs/features/en/user.svg" alt="Bot selection — Target one bot, a group or every bot with @ALL."></p>
 
-Whether you only want your bots running during the day, overnight, or on specific weekdays, BotScheduler lets you automate everything with simple ASF commands.
-
----
-
-## ✨ Features
-
-* 📅 Schedule automatic bot startup and shutdown
-* ⏰ Uses standard cron expressions
-* 🤖 Supports one, multiple, or all bots
-* 🔄 Enable or disable schedules at any time
-* ▶️ Manually execute scheduled start/stop actions
-* 💬 Fully controlled through ASF commands
-
----
+<p align="left">
+  <img width="367" src="docs/features/en/edit.svg" alt="Schedule controls — Edit or pause a schedule without deleting it.">&nbsp;&nbsp; <img width="367" src="docs/features/en/play.svg" alt="Manual actions — Run a start or stop action from ASF."></p>
 
 ## Compatibility and upgrades
 
@@ -40,12 +37,12 @@ dotnet build src -c Release -p:AsfDir="/path/to/ASF"
 
 Copy the plugin files from `src/bin/Release/net11.0` and the supplied Localization folder into the plugin directory.
 
-# Installation
+## Installation
 
 1. Download [ASF-BotScheduler.zip](ASF-BotScheduler.zip) for ASF 7.
 2. Navigate to the plugins directory of your ArchiSteamFarm installation.
 3. Create a new folder (ArchiSteamFarm.CustomPlugins.BotScheduler) inside the plugins directory.
-4. Extract the contents of the downloaded .zip file into the folder you just created.
+4. Extract the ZIP into the new folder. Before starting ASF, replace any enabled sample schedule in `BotScheduler.json` with your saved configuration or an empty array (`[]`).
 
 Your directory structure should look similar to this:
 
@@ -61,11 +58,11 @@ ArchiSteamFarm/
 ```
 
 5. Restart ArchiSteamFarm.
-6. Check the ASF log to verify that the plugin has been loaded successfully.
+6. Check the ASF log to verify that the plugin has been loaded successfully. Run `!scheduler list` to review the active configuration.
 
 ---
 
-# Commands
+## Commands
 
 | Command                                         | Description                   |
 | ----------------------------------------------- | ----------------------------- |
@@ -83,7 +80,7 @@ ArchiSteamFarm/
 
 ---
 
-# Examples
+## Examples
 
 ### Start all bots every weekday at 08:00 and stop them at 22:00
 
@@ -130,7 +127,7 @@ ArchiSteamFarm/
 
 ---
 
-# Cron Expressions
+## Cron Expressions
 
 BotScheduler uses the standard **cron** format:
 
@@ -171,7 +168,7 @@ Useful examples:
 
 ---
 
-# Notes
+## Notes
 
 * Schedule names are case-insensitive.
 * A schedule can control one or many bots.
@@ -180,7 +177,16 @@ Useful examples:
 
 ---
 
-# Disclaimer
+## Disclaimer
 
 > This plugin is provided on **AS-IS** basis, without any guarantee at all. Author is not responsible for any harm, direct or indirect, that may be caused by using this plugin. You use this plugin at your own risk.
 
+<div align="center">
+
+EXADIOUS
+
+BUILDING TOOLS. CREATING EXPERIENCES.
+
+Made with passion by Exadious.
+
+</div>
