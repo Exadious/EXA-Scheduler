@@ -1,20 +1,20 @@
 <div align="center">
   <img src="docs/brand/exadious.png" width="136" alt="Exadious">
-  <h1>EXA-Scheduler</h1>
+  <h1>Exadious Scheduler</h1>
   <hr width="85%">
   <p>Настройте запуск и остановку ботов ASF по расписанию.</p>
   <p>
-    <img alt="Release 2.1.0.0" src="https://img.shields.io/badge/Release-2.1.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
+    <img alt="Release 2.1.1.0" src="https://img.shields.io/badge/Release-2.1.1.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
     <img alt="ASF 7.0.0.12" src="https://img.shields.io/badge/ASF-7.0.0.12-242122?style=for-the-badge&amp;labelColor=B81721">
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
-  <p><a href="https://github.com/Exadious/EXA-Scheduler/releases/download/v2.1.0.0/EXA-Scheduler.zip">Скачать</a> · <a href="https://github.com/Exadious/EXA-Scheduler/releases/tag/v2.1.0.0">Описание версии</a> · <a href="CHANGELOG.md">История изменений</a></p>
+  <p><a href="https://github.com/Exadious/EXA-Scheduler/releases/download/v2.1.1.0/EXA-Scheduler.zip">Скачать</a> · <a href="https://github.com/Exadious/EXA-Scheduler/releases/tag/v2.1.1.0">Описание версии</a> · <a href="CHANGELOG.md">История изменений</a></p>
   <p><a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <strong>Русский</strong></p>
 </div>
 
 ## О проекте
 
-EXA-Scheduler позволяет администраторам ASF задавать часы работы групп ботов. Например, все боты могут работать по будням с 08:00 до 22:00 по времени сервера.
+Exadious Scheduler позволяет администраторам ASF задавать часы работы групп ботов. Например, все боты могут работать по будням с 08:00 до 22:00 по времени сервера.
 
 ## Возможности
 
@@ -26,7 +26,7 @@ EXA-Scheduler позволяет администраторам ASF задава
 
 ## Установка и обновление
 
-Версия 2.1.0.0 рассчитана на ASF 7.0.0.12 и .NET 11. Остановите ASF, сохраните `BotScheduler.json` и прочтите [инструкции по переходу](CHANGELOG.md). Распакуйте [архив](EXA-Scheduler.zip) в `plugins/`.
+Версия 2.1.1.0 рассчитана на ASF 7.0.0.12 и .NET 11. Остановите ASF, сохраните `BotScheduler.json` и прочтите [инструкции по переходу](CHANGELOG.md). Распакуйте [архив](EXA-Scheduler.zip) в `plugins/`.
 
 Перед обновлением переместите старую папку плагина за пределы `plugins/`. После распаковки скопируйте сохранённый файл `BotScheduler.json` в `plugins/EXA-Scheduler/`. Включите IPC и откройте `/EXA-Scheduler/` для управления расписаниями.
 

@@ -1,14 +1,14 @@
 <div align="center">
   <img src="docs/brand/exadious.png" width="136" alt="Exadious">
-  <h1>EXA-Scheduler</h1>
+  <h1>Exadious Scheduler</h1>
   <hr width="85%">
   <p>Starte und stoppe deine ASF-Bots nach einem Zeitplan.</p>
   <p>
-    <img alt="Release 2.1.0.0" src="https://img.shields.io/badge/Release-2.1.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
+    <img alt="Release 2.1.1.0" src="https://img.shields.io/badge/Release-2.1.1.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
     <img alt="ASF 7.0.0.12" src="https://img.shields.io/badge/ASF-7.0.0.12-242122?style=for-the-badge&amp;labelColor=B81721">
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
-  <p><a href="https://github.com/Exadious/EXA-Scheduler/releases/download/v2.1.0.0/EXA-Scheduler.zip">Download</a> · <a href="https://github.com/Exadious/EXA-Scheduler/releases/tag/v2.1.0.0">Versionshinweise</a> · <a href="CHANGELOG.md">Änderungen</a></p>
+  <p><a href="https://github.com/Exadious/EXA-Scheduler/releases/download/v2.1.1.0/EXA-Scheduler.zip">Download</a> · <a href="https://github.com/Exadious/EXA-Scheduler/releases/tag/v2.1.1.0">Versionshinweise</a> · <a href="CHANGELOG.md">Änderungen</a></p>
   <p><a href="README.md">English</a> · <strong>Deutsch</strong> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a></p>
 </div>
 
@@ -26,7 +26,7 @@ Mit EXA-Scheduler können ASF-Betreiber die Laufzeiten einzelner Botgruppen fest
 
 ## Installation und Aktualisierung
 
-Version 2.1.0.0 ist für ASF 7.0.0.12 und .NET 11 vorgesehen. Stoppe ASF und sichere `BotScheduler.json`. Beachte die [Migrationshinweise](CHANGELOG.md). Entpacke [das Archiv](EXA-Scheduler.zip) nach `plugins/`.
+Version 2.1.1.0 ist für ASF 7.0.0.12 und .NET 11 vorgesehen. Stoppe ASF und sichere `BotScheduler.json`. Beachte die [Migrationshinweise](CHANGELOG.md). Entpacke [das Archiv](EXA-Scheduler.zip) nach `plugins/`.
 
 Beim Update den bisherigen Plugin-Ordner vor dem Entpacken aus `plugins/` verschieben. Danach die gesicherte `BotScheduler.json` in `plugins/EXA-Scheduler/` kopieren. Beide Versionen dürfen nicht gleichzeitig laufen.
 

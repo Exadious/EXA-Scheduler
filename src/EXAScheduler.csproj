@@ -1,7 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Version>2.1.0</Version>
+    <Version>2.1.1</Version>
+    <Product>Exadious Scheduler</Product>
+    <AssemblyTitle>Exadious Scheduler</AssemblyTitle>
     <Nullable>annotations</Nullable>
     <AsfDir Condition="'$(AsfDir)' == ''">$(MSBuildProjectDirectory)/../../asf-tools/api</AsfDir>
   </PropertyGroup>

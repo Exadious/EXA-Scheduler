@@ -1,14 +1,14 @@
 <div align="center">
   <img src="docs/brand/exadious.png" width="136" alt="Exadious">
-  <h1>EXA-Scheduler</h1>
+  <h1>Exadious Scheduler</h1>
   <hr width="85%">
   <p>Run ArchiSteamFarm bots on a timetable that fits your server.</p>
   <p>
-    <img alt="Release 2.1.0.0" src="https://img.shields.io/badge/Release-2.1.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
+    <img alt="Release 2.1.1.0" src="https://img.shields.io/badge/Release-2.1.1.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
     <img alt="ASF 7.0.0.12" src="https://img.shields.io/badge/ASF-7.0.0.12-242122?style=for-the-badge&amp;labelColor=B81721">
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
-  <p><a href="https://github.com/Exadious/EXA-Scheduler/releases/download/v2.1.0.0/EXA-Scheduler.zip">Download</a> · <a href="https://github.com/Exadious/EXA-Scheduler/releases/tag/v2.1.0.0">Release notes</a> · <a href="#commands">Commands</a> · <a href="CHANGELOG.md">Changelog</a></p>
+  <p><a href="https://github.com/Exadious/EXA-Scheduler/releases/download/v2.1.1.0/EXA-Scheduler.zip">Download</a> · <a href="https://github.com/Exadious/EXA-Scheduler/releases/tag/v2.1.1.0">Release notes</a> · <a href="#commands">Commands</a> · <a href="CHANGELOG.md">Changelog</a></p>
   <p><strong>English</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a></p>
 </div>
 
@@ -26,7 +26,7 @@ ASF operators can give a group of bots a regular window of activity. For example
 
 ## Compatibility and upgrades
 
-Version 2.1.0.0 targets ASF 7.0.0.12 (.NET 11). See the [changelog](CHANGELOG.md) for migration steps. Keep your existing BotScheduler.json. For a fresh install, create this file with an empty JSON array (`[]`) in the plugin folder. The repository sample contains an enabled schedule for all bots.
+Version 2.1.1.0 targets ASF 7.0.0.12 (.NET 11). See the [changelog](CHANGELOG.md) for migration steps. Keep your existing BotScheduler.json. For a fresh install, create this file with an empty JSON array (`[]`) in the plugin folder. The repository sample contains an enabled schedule for all bots.
 
 ## Build from source
 
@@ -130,7 +130,7 @@ ArchiSteamFarm/
 
 ## Cron Expressions
 
-EXA-Scheduler uses the standard **cron** format:
+Exadious Scheduler uses the standard **cron** format:
 
 ```text
 ┌──────── minute (0-59)

@@ -298,7 +298,7 @@ public sealed partial class EXASchedulerPlugin : IBotCommand, IPlugin
 
 	private readonly Timer Timer;
 
-	public string Name => "EXA-Scheduler";
+	public string Name => "Exadious Scheduler";
 
 	public Version Version => typeof(EXASchedulerPlugin).Assembly.GetName().Version ?? throw new InvalidOperationException("Version");
 
@@ -675,7 +675,7 @@ public sealed partial class EXASchedulerPlugin : IBotCommand, IPlugin
 		string normalizedBotNames = NormalizeBotNames(schedule.BotNames);
 		SetConfiguredBotsEnabled(normalizedBotNames, enabled);
 		string asfCommand = (enabled ? ("START " + normalizedBotNames) : ("STOP " + normalizedBotNames));
-		ASF.ArchiLogger.LogGenericInfo("EXA-Scheduler '" + schedule.Name + "' executes: " + asfCommand, "ExecuteScheduleAction");
+		ASF.ArchiLogger.LogGenericInfo("Exadious Scheduler '" + schedule.Name + "' executes: " + asfCommand, "ExecuteScheduleAction");
 		return await executorBot.Commands.Response(EBotUserAccess.Master, asfCommand, 0uL).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
@@ -684,7 +684,7 @@ public sealed partial class EXASchedulerPlugin : IBotCommand, IPlugin
 		HashSet<Bot> bots = Bot.GetBots(botNames);
 		if (bots == null || bots.Count == 0)
 		{
-			ASF.ArchiLogger.LogGenericWarning("EXA-Scheduler could not find configured bot target(s): " + botNames, "SetConfiguredBotsEnabled");
+			ASF.ArchiLogger.LogGenericWarning("Exadious Scheduler could not find configured bot target(s): " + botNames, "SetConfiguredBotsEnabled");
 			return;
 		}
 		foreach (Bot item in bots)
@@ -729,7 +729,7 @@ public sealed partial class EXASchedulerPlugin : IBotCommand, IPlugin
 		string text = Path.Combine("config", botName + ".json");
 		if (!File.Exists(text))
 		{
-			ASF.ArchiLogger.LogGenericWarning("EXA-Scheduler could not find bot config: " + text, "SetBotConfigEnabled");
+			ASF.ArchiLogger.LogGenericWarning("Exadious Scheduler could not find bot config: " + text, "SetBotConfigEnabled");
 			return;
 		}
 		string text2 = File.ReadAllText(text);
@@ -745,7 +745,7 @@ public sealed partial class EXASchedulerPlugin : IBotCommand, IPlugin
 			int num = text2.IndexOf('{');
 			if (num < 0)
 			{
-				ASF.ArchiLogger.LogGenericWarning("EXA-Scheduler could not update invalid bot config: " + text, "SetBotConfigEnabled");
+				ASF.ArchiLogger.LogGenericWarning("Exadious Scheduler could not update invalid bot config: " + text, "SetBotConfigEnabled");
 				return;
 			}
 			text2 = text2.Insert(checked(num + 1), Environment.NewLine + "\t\"Enabled\": " + text3 + ",");
@@ -753,7 +753,7 @@ public sealed partial class EXASchedulerPlugin : IBotCommand, IPlugin
 		byte[] bytes = Encoding.UTF8.GetBytes(text2);
 		using FileStream fileStream = File.Open(text, FileMode.Create, FileAccess.Write, FileShare.Read);
 		fileStream.Write(bytes, 0, bytes.Length);
-		ASF.ArchiLogger.LogGenericInfo("EXA-Scheduler set '" + botName + "' Enabled=" + text3, "SetBotConfigEnabled");
+		ASF.ArchiLogger.LogGenericInfo("Exadious Scheduler set '" + botName + "' Enabled=" + text3, "SetBotConfigEnabled");
 	}
 
 	private Task LoadSchedules()

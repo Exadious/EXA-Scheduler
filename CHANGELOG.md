@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1.0
+
+- Show Exadious Scheduler in ASF, the dashboard and logs. Existing URLs, plugin folder and schedules remain unchanged.
+
 ## 2.1.0.0
 
 - EXA-Scheduler adds schedule management at `/EXA-Scheduler/` through ASF IPC, including a seven-day preview and 14 themes.
