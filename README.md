@@ -9,6 +9,7 @@
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
   <p><a href="https://github.com/Exadious/ASF-Scheduler/releases/download/v2.0.0.0/ASF-BotScheduler.zip">Download</a> · <a href="https://github.com/Exadious/ASF-Scheduler/releases/tag/v2.0.0.0">Release notes</a> · <a href="#commands">Commands</a> · <a href="CHANGELOG.md">Changelog</a></p>
+  <p><strong>English</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a></p>
 </div>
 
 ## About the project
@@ -180,6 +181,10 @@ Useful examples:
 ## Disclaimer
 
 > This plugin is provided on **AS-IS** basis, without any guarantee at all. Author is not responsible for any harm, direct or indirect, that may be caused by using this plugin. You use this plugin at your own risk.
+
+## Contributors
+
+Exadious
 
 <div align="center">
 
