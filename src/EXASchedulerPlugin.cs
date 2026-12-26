@@ -13,8 +13,8 @@ using ArchiSteamFarm.Core;
 using ArchiSteamFarm.Plugins.Interfaces;
 using ArchiSteamFarm.Steam;
 
-namespace ArchiSteamFarm.CustomPlugins.BotScheduler;
-internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
+namespace EXAScheduler;
+public sealed partial class EXASchedulerPlugin : IBotCommand, IPlugin
 {
 	private enum ScheduleAction : byte
 	{
@@ -70,7 +70,7 @@ internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
 		private static Dictionary<string, string> LoadLanguageFile(string languageName)
 		{
 			Dictionary<string, string> dictionary = new Dictionary<string, string>(StringComparer.Ordinal);
-			string path = Path.Combine(Path.GetDirectoryName(typeof(BotSchedulerPlugin).Assembly.Location) ?? AppContext.BaseDirectory, "Localization", languageName + ".json");
+			string path = Path.Combine(Path.GetDirectoryName(typeof(EXASchedulerPlugin).Assembly.Location) ?? AppContext.BaseDirectory, "Localization", languageName + ".json");
 			if (!File.Exists(path))
 			{
 				return dictionary;
@@ -214,7 +214,7 @@ internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
 				return false;
 			}
 			int result = 1;
-			if (array.Length == 2 && (!int.TryParse(array[1], NumberStyles.None, CultureInfo.InvariantCulture, out result) || result < 1))
+			if (array.Length == 2 && (!int.TryParse(array[1], NumberStyles.None, CultureInfo.InvariantCulture, out result) || result < 1 || result > int.MaxValue - max))
 			{
 				error = Text("CronInvalidStepValue", part);
 				return false;
@@ -294,15 +294,15 @@ internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
 
 	private readonly Dictionary<string, ScheduleEntry> Schedules = new Dictionary<string, ScheduleEntry>(StringComparer.OrdinalIgnoreCase);
 
-	private readonly string StorageFilePath = Path.Combine(Path.GetDirectoryName(typeof(BotSchedulerPlugin).Assembly.Location) ?? AppContext.BaseDirectory, "BotScheduler.json");
+	private readonly string StorageFilePath = Path.Combine(Path.GetDirectoryName(typeof(EXASchedulerPlugin).Assembly.Location) ?? AppContext.BaseDirectory, "BotScheduler.json");
 
 	private readonly Timer Timer;
 
-	public string Name => "BotSchedulerPlugin";
+	public string Name => "EXA-Scheduler";
 
-	public Version Version => typeof(BotSchedulerPlugin).Assembly.GetName().Version ?? throw new InvalidOperationException("Version");
+	public Version Version => typeof(EXASchedulerPlugin).Assembly.GetName().Version ?? throw new InvalidOperationException("Version");
 
-	public BotSchedulerPlugin()
+	public EXASchedulerPlugin()
 	{
 		Timer = new Timer(OnTimer, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
 	}
@@ -675,7 +675,7 @@ internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
 		string normalizedBotNames = NormalizeBotNames(schedule.BotNames);
 		SetConfiguredBotsEnabled(normalizedBotNames, enabled);
 		string asfCommand = (enabled ? ("START " + normalizedBotNames) : ("STOP " + normalizedBotNames));
-		ASF.ArchiLogger.LogGenericInfo("BotScheduler '" + schedule.Name + "' executes: " + asfCommand, "ExecuteScheduleAction");
+		ASF.ArchiLogger.LogGenericInfo("EXA-Scheduler '" + schedule.Name + "' executes: " + asfCommand, "ExecuteScheduleAction");
 		return await executorBot.Commands.Response(EBotUserAccess.Master, asfCommand, 0uL).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
@@ -684,7 +684,7 @@ internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
 		HashSet<Bot> bots = Bot.GetBots(botNames);
 		if (bots == null || bots.Count == 0)
 		{
-			ASF.ArchiLogger.LogGenericWarning("BotScheduler could not find configured bot target(s): " + botNames, "SetConfiguredBotsEnabled");
+			ASF.ArchiLogger.LogGenericWarning("EXA-Scheduler could not find configured bot target(s): " + botNames, "SetConfiguredBotsEnabled");
 			return;
 		}
 		foreach (Bot item in bots)
@@ -695,7 +695,7 @@ internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
 
 	private static string NormalizeBotNames(string botNames)
 	{
-		string[] array = botNames.Split(SharedInfo.ListElementSeparators, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+		string[] array = botNames.Split(ArchiSteamFarm.SharedInfo.ListElementSeparators, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 		List<string> list = new List<string>();
 		string[] array2 = array;
 		foreach (string botName in array2)
@@ -729,7 +729,7 @@ internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
 		string text = Path.Combine("config", botName + ".json");
 		if (!File.Exists(text))
 		{
-			ASF.ArchiLogger.LogGenericWarning("BotScheduler could not find bot config: " + text, "SetBotConfigEnabled");
+			ASF.ArchiLogger.LogGenericWarning("EXA-Scheduler could not find bot config: " + text, "SetBotConfigEnabled");
 			return;
 		}
 		string text2 = File.ReadAllText(text);
@@ -745,7 +745,7 @@ internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
 			int num = text2.IndexOf('{');
 			if (num < 0)
 			{
-				ASF.ArchiLogger.LogGenericWarning("BotScheduler could not update invalid bot config: " + text, "SetBotConfigEnabled");
+				ASF.ArchiLogger.LogGenericWarning("EXA-Scheduler could not update invalid bot config: " + text, "SetBotConfigEnabled");
 				return;
 			}
 			text2 = text2.Insert(checked(num + 1), Environment.NewLine + "\t\"Enabled\": " + text3 + ",");
@@ -753,7 +753,7 @@ internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
 		byte[] bytes = Encoding.UTF8.GetBytes(text2);
 		using FileStream fileStream = File.Open(text, FileMode.Create, FileAccess.Write, FileShare.Read);
 		fileStream.Write(bytes, 0, bytes.Length);
-		ASF.ArchiLogger.LogGenericInfo("BotScheduler set '" + botName + "' Enabled=" + text3, "SetBotConfigEnabled");
+		ASF.ArchiLogger.LogGenericInfo("EXA-Scheduler set '" + botName + "' Enabled=" + text3, "SetBotConfigEnabled");
 	}
 
 	private Task LoadSchedules()
@@ -835,8 +835,13 @@ internal sealed partial class BotSchedulerPlugin : IBotCommand, IPlugin
 			}
 			stringBuilder.AppendLine("]");
 			byte[] bytes = Encoding.UTF8.GetBytes(stringBuilder.ToString());
-			using FileStream fileStream = File.Open(StorageFilePath, FileMode.Create, FileAccess.Write, FileShare.Read);
-			fileStream.Write(bytes, 0, bytes.Length);
+			string temporary = StorageFilePath + ".tmp";
+			try
+			{
+				File.WriteAllBytes(temporary, bytes);
+				File.Move(temporary, StorageFilePath, overwrite: true);
+			}
+			finally { File.Delete(temporary); }
 		}
 	}
 

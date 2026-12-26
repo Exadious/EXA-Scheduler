@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de" data-palette="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXA-Scheduler · ASF</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="themes.js"></script>
+<script defer src="app.js"></script>
+<header><strong><span>◷</span> EXA-Scheduler</strong><small>ARCHISTEAMFARM</small><button id="chooseTheme" class="secondary" aria-haspopup="dialog">Farbschema</button></header>
+<dialog id="themes" aria-labelledby="themeTitle">
+<div class="row"><h2 id="themeTitle">Farbschema</h2><button class="secondary" id="closeThemes">Schließen</button></div>
+<div class="swatches" id="swatches"></div>
+<small>Die Auswahl gilt auch für den Achievement Manager unter derselben Adresse.</small>
+</dialog>
+<main>
+<div class="row"><div><h1>Zeitpläne</h1><small id="clock">Serverzeit wird geladen …</small></div>
+<button id="reload">↻ Aktualisieren</button></div>
+<p role="status" id="message"></p>
+<form hidden id="login"><label>IPC-Passwort <input type="password" required autocomplete="off" id="password"></label> <button>Verbinden</button></form>
+<section hidden id="view">
+<div id="metrics"></div>
+<h2>Als Nächstes <small>7 Tage · bis zu 5 Termine</small></h2>
+<div id="agenda"></div>
+<div class="row"><h2>Alle Zeitpläne</h2><button id="create">+ Neuer Zeitplan</button><div class="row">
+<input type="search" id="query" placeholder="Plan oder Bot suchen" aria-label="Plan oder Bot suchen">
+<select id="filter" aria-label="Status"><option>Alle</option><option>Aktiv</option><option>Pausiert</option><option>Fehler</option></select></div></div>
+<div id="plans"></div>
+<p><small>Vorschau nach Cron in Serverzeit. Pro Plan erscheinen der nächste Start und Stopp. Letzte Termine zeigen erfasste Auslösungen, keine Bestätigung des Bot-Status.</small></p>
+</section>
+<dialog id="editor" aria-labelledby="title">
+<form id="editForm">
+<h2 id="title">Neuer Zeitplan</h2>
+<label>Name<input id="name" required maxlength="100" placeholder="Werktage"></label>
+<label>Bots<input id="bots" required maxlength="1024" placeholder="Bot1, Bot2 oder @ALL"></label>
+<label>Start · Cron<input id="start" required maxlength="200"></label>
+<label>Stopp · Cron<input id="stop" required maxlength="200"></label>
+<small>Minute Stunde Tag Monat Wochentag<br>0 8 * * 1-5 bedeutet Montag bis Freitag um 08:00 Uhr (Serverzeit).</small>
+<label><input id="enabled" type="checkbox"> Zeitplan aktiv</label>
+<small>Aktive Pläne können verpasste Aktionen nachholen und Bots sofort starten oder stoppen.</small>
+<div id="error" role="alert"></div>
+<div class="row"><button type="button" class="secondary" id="cancel">Abbrechen</button><button>Speichern</button></div>
+</form>
+</dialog></main>
+</html>

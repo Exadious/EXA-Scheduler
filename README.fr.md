@@ -1,20 +1,20 @@
 <div align="center">
   <img src="docs/brand/exadious.png" width="136" alt="Exadious">
-  <h1>BotScheduler</h1>
+  <h1>EXA-Scheduler</h1>
   <hr width="85%">
   <p>Planifiez le démarrage et l’arrêt de vos bots ASF.</p>
   <p>
-    <img alt="Release 2.0.0.0" src="https://img.shields.io/badge/Release-2.0.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
+    <img alt="Release 2.1.0.0" src="https://img.shields.io/badge/Release-2.1.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
     <img alt="ASF 7.0.0.12" src="https://img.shields.io/badge/ASF-7.0.0.12-242122?style=for-the-badge&amp;labelColor=B81721">
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
-  <p><a href="https://github.com/Exadious/ASF-Scheduler/releases/download/v2.0.0.0/ASF-BotScheduler.zip">Télécharger</a> · <a href="https://github.com/Exadious/ASF-Scheduler/releases/tag/v2.0.0.0">Notes de version</a> · <a href="CHANGELOG.md">Historique</a></p>
+  <p><a href="https://github.com/Exadious/EXA-Scheduler/releases/download/v2.1.0.0/EXA-Scheduler.zip">Télécharger</a> · <a href="https://github.com/Exadious/EXA-Scheduler/releases/tag/v2.1.0.0">Notes de version</a> · <a href="CHANGELOG.md">Historique</a></p>
   <p><a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <strong>Français</strong> · <a href="README.ru.md">Русский</a></p>
 </div>
 
 ## À propos du projet
 
-BotScheduler permet aux administrateurs ASF de définir des horaires pour chaque groupe de bots. Par exemple, tous les bots peuvent fonctionner du lundi au vendredi de 8 h à 22 h, heure du serveur.
+EXA-Scheduler permet aux administrateurs ASF de définir des horaires pour chaque groupe de bots. Par exemple, tous les bots peuvent fonctionner du lundi au vendredi de 8 h à 22 h, heure du serveur.
 
 ## Fonctionnalités
 
@@ -26,7 +26,9 @@ BotScheduler permet aux administrateurs ASF de définir des horaires pour chaque
 
 ## Installation et mise à jour
 
-La version 2.0.0.0 cible ASF 7.0.0.12 et .NET 11. Arrêtez ASF, sauvegardez `BotScheduler.json` et consultez les [notes de migration](CHANGELOG.md). Décompressez [l’archive](ASF-BotScheduler.zip) dans `plugins/ArchiSteamFarm.CustomPlugins.BotScheduler/`.
+La version 2.1.0.0 cible ASF 7.0.0.12 et .NET 11. Arrêtez ASF, sauvegardez `BotScheduler.json` et consultez les [notes de migration](CHANGELOG.md). Décompressez [l’archive](EXA-Scheduler.zip) dans `plugins/`.
+
+Avant la mise à jour, déplacez le dossier du plugin précédent hors de `plugins/`. Après extraction, copiez votre `BotScheduler.json` dans `plugins/EXA-Scheduler/`. Avec IPC activé, ouvrez `/EXA-Scheduler/` pour gérer les horaires.
 
 **L’exemple active un horaire pour tous les bots.** Avant le démarrage, restaurez votre fichier à côté de la DLL ou créez `BotScheduler.json` avec `[]` pour une première installation. Démarrez ASF, vérifiez le journal et lancez `!scheduler list`.
 
